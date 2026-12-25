@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import os
@@ -69,8 +70,9 @@ def install(xm: Any) -> None:
         self.log.info(
             f"[musicdl] fetch keyword={name} sources={_cfg_str(self.config, 'musicdl_sources', '')}"
         )
+        await self.do_tts(did, "正在从测试音源下载，请稍候")
         try:
-            data = _bridge_fetch(self.config, name)
+            data = await asyncio.to_thread(_bridge_fetch, self.config, name)
         except HTTPError as e:
             body = e.read().decode(errors="replace")
             self.log.error(f"[musicdl] bridge HTTP {e.code}: {body}")
@@ -94,11 +96,15 @@ def install(xm: Any) -> None:
         except Exception as err:
             self.log.warning(f"[musicdl] refresh list: {err}")
 
+        base = os.path.splitext(os.path.basename(music_name))[0]
+        names = self.music_library.find_real_music_name(base, n=3)
+        play_name = names[0] if names else base
+
         self.log.info(
-            f"[musicdl] playing local {music_name} from {data.get('source')} "
-            f"size={data.get('file_size')}"
+            f"[musicdl] playing local '{play_name}' (file={music_name}) "
+            f"source={data.get('source')} size={data.get('file_size')}"
         )
-        return await self.device_manager.devices[did].playlocal(music_name)
+        return await self.device_manager.devices[did].playlocal(play_name)
 
     xm.__class__.musicdl_play = musicdl_play
     _installed = True
