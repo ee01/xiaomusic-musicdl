@@ -26,11 +26,10 @@
 "musicdl_bridge_url": "http://127.0.0.1:5051",
 "musicdl_sources": "MiguMusicClient",
 "musicdl_fetch_timeout": 45,
-"user_key_word_dict": {
-  "播放歌曲": "musicdl_play",
-  "放歌曲": "musicdl_play"
-}
+"keywords_play": "播放歌曲,放歌曲"
 ```
+
+`musicdl_enabled` 为 true 时，会**自动把「播放歌曲口令」`keywords_play` 里的每一项**映射到 `musicdl_play`（与 xiaomusic 设置页 **语音命令 → 播放歌曲口令** 同源，无需再写 `user_key_word_dict`）。
 
 `musicdl_sources` 为逗号分隔的 `MusicClient` 名，按顺序尝试，例如：
 

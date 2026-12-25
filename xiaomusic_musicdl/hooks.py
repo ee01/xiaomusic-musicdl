@@ -111,6 +111,26 @@ def install(xm: Any) -> None:
     LOG.info("xiaomusic_musicdl hooks installed (musicdl_play)")
 
 
+def apply_musicdl_play_keywords(config: Any) -> None:
+    """Map xiaomusic「播放歌曲口令」(keywords_play) to musicdl_play when enabled."""
+    if not _cfg_bool(config, "musicdl_enabled", False):
+        return
+    if not hasattr(config, "key_word_dict"):
+        return
+    raw = _cfg_str(config, "keywords_play", "播放歌曲,放歌曲")
+    order = list(getattr(config, "key_match_order", []) or [])
+    for key in raw.split(","):
+        key = key.strip()
+        if not key:
+            continue
+        config.key_word_dict[key] = "musicdl_play"
+        if key in order:
+            order.remove(key)
+        order.insert(0, key)
+    config.key_match_order = order
+    LOG.info("[musicdl] voice keywords from keywords_play -> musicdl_play: %s", raw)
+
+
 def load_extra_config_from_json(config: Any, conf_path: str) -> None:
     """Apply musicdl_* keys from setting.json even if Config dataclass has no fields."""
     path = os.path.join(conf_path, "setting.json")
@@ -129,3 +149,13 @@ def load_extra_config_from_json(config: Any, conf_path: str) -> None:
     ):
         if key in data:
             setattr(config, key, data[key])
+    apply_musicdl_play_keywords(config)
+
+
+def after_config_init(config: Any) -> None:
+    """Called after Config.init() rebuilds key_word_dict from setting fields."""
+    conf_path = getattr(config, "conf_path", None) or ""
+    if conf_path:
+        load_extra_config_from_json(config, conf_path)
+    else:
+        apply_musicdl_play_keywords(config)
