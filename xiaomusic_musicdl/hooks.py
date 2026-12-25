@@ -70,7 +70,13 @@ def install(xm: Any) -> None:
         self.log.info(
             f"[musicdl] fetch keyword={name} sources={_cfg_str(self.config, 'musicdl_sources', '')}"
         )
-        await self.do_tts(did, "正在从测试音源下载，请稍候")
+        tts = _cfg_str(
+            self.config,
+            "musicdl_download_tts_msg",
+            "正在从测试音源下载，请稍候",
+        ).strip()
+        if tts:
+            await self.do_tts(did, tts)
         try:
             data = await asyncio.to_thread(_bridge_fetch, self.config, name)
         except HTTPError as e:
@@ -146,6 +152,7 @@ def load_extra_config_from_json(config: Any, conf_path: str) -> None:
         "musicdl_bridge_url",
         "musicdl_sources",
         "musicdl_fetch_timeout",
+        "musicdl_download_tts_msg",
     ):
         if key in data:
             setattr(config, key, data[key])

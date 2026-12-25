@@ -31,6 +31,16 @@
 
 `musicdl_enabled` 为 true 时，会**自动把「播放歌曲口令」`keywords_play` 里的每一项**映射到 `musicdl_play`（与 xiaomusic 设置页 **语音命令 → 播放歌曲口令** 同源，无需再写 `user_key_word_dict`）。
 
+**Web 设置页：** 执行 `scripts/apply-ui-patch.py` 后，在 **高级配置 → 语音命令** 可编辑 MusicDL 项。请用 **`xiaomusic-musicdl` 入口** 启动 xiaomusic，否则整页保存时 `asdict(Config)` 会冲掉 `musicdl_*`（本仓库的 `config_preserve` 会在保存时合并这些字段）。也可直接编辑 `~/xiaomusic/conf/setting.json`。字段：
+
+| 字段 | 含义 |
+|------|------|
+| `musicdl_enabled` | `true` 启用测试链路 |
+| `musicdl_bridge_url` | 桥接地址，默认 `http://127.0.0.1:5051` |
+| `musicdl_sources` | 如 `MiguMusicClient` |
+| `musicdl_fetch_timeout` | 下载超时秒数 |
+| `musicdl_download_tts_msg` | 下载前 TTS 文案；留空字符串则不开口提示 |
+
 `musicdl_sources` 为逗号分隔的 `MusicClient` 名，按顺序尝试，例如：
 
 - 测试音质：`MiguMusicClient`（示例播放器默认）
