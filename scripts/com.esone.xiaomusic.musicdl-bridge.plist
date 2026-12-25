@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.esone.xiaomusic.musicdl-bridge</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/esone.qiu/xiaomusic/venv/bin/xiaomusic-musicdl-bridge</string>
+	</array>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>HOME</key>
+		<string>/Users/esone.qiu</string>
+		<key>PATH</key>
+		<string>/Users/esone.qiu/xiaomusic/venv/bin:/usr/local/bin:/usr/bin:/bin</string>
+		<key>XIAOMUSIC_DOWNLOAD_DIR</key>
+		<string>/Users/esone.qiu/xiaomusic/music/download/musicdl</string>
+		<key>MUSICDL_BRIDGE_HOST</key>
+		<string>127.0.0.1</string>
+		<key>MUSICDL_BRIDGE_PORT</key>
+		<string>5051</string>
+	</dict>
+	<key>WorkingDirectory</key>
+	<string>/Users/esone.qiu/git/xiaomusic-musicdl</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>StandardOutPath</key>
+	<string>/Users/esone.qiu/xiaomusic/conf/musicdl-bridge.stdout.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/esone.qiu/xiaomusic/conf/musicdl-bridge.stderr.log</string>
+</dict>
+</plist>

@@ -1,0 +1,1 @@
+"""musicdl HTTP bridge for xiaomusic LAN tests."""
